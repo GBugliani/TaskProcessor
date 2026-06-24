@@ -1,0 +1,25 @@
+@JobProcessor.Api_HostAddress = http://localhost:8085
+
+GET {{JobProcessor.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+POST {{JobProcessor.Api_HostAddress}}/api/jobs
+Content-Type: application/json
+
+{
+  "type": "EnviarEmail",
+  "data": {
+    "to": "cliente@example.com",
+    "subject": "Bem-vindo",
+    "delayMs": 300
+  }
+}
+
+###
+
+GET {{JobProcessor.Api_HostAddress}}/api/jobs?status=Pendente&take=20
+Accept: application/json
+
+###

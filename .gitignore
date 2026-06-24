@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.vscode/
+.agents/
+.codex/
+*.user
+*.suo
+*.log
+work/
+outputs/
